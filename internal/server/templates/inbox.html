@@ -1,0 +1,23 @@
+<div id="inbox-panel" class="card" hx-get="/partials/inbox" hx-trigger="every 3s" hx-swap="outerHTML">
+  <h2>Sandbox Inbox <span class="count">{{ len .Inbox }}</span></h2>
+  <p class="hint" style="margin-top:0">Payloads received by the built-in receivers
+    (<code>/sandbox/webhook/ok</code>, <code>/sandbox/webhook/flaky</code>) with HMAC verification.</p>
+  <table>
+    <thead>
+      <tr><th>Time</th><th>Endpoint</th><th>HMAC</th><th>Size</th><th>Payload preview</th></tr>
+    </thead>
+    <tbody>
+      {{ range .Inbox }}
+      <tr>
+        <td>{{ .At.Format "15:04:05" }}</td>
+        <td class="mono">{{ .Endpoint }}</td>
+        <td>{{ if .Valid }}<span class="badge ok">VALID</span>{{ else }}<span class="badge dead">INVALID</span>{{ end }}</td>
+        <td>{{ .Bytes }} B</td>
+        <td><pre class="preview">{{ .Preview }}</pre></td>
+      </tr>
+      {{ else }}
+      <tr><td colspan="5" class="empty">Inbox empty — register a sandbox preset to see payloads land here.</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>

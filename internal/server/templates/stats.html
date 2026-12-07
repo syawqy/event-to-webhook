@@ -1,0 +1,9 @@
+<div id="stats-panel" class="chips">
+  {{ if .Stats.SourceOK }}<span class="badge live">● STREAM LIVE</span>{{ else }}<span class="badge down">● STREAM OFFLINE</span>{{ end }}
+  <span class="chip">consumed<b>{{ .Stats.Consumed }}</b></span>
+  <span class="chip">delivered<b>{{ .Stats.Delivered }}</b></span>
+  <span class="chip">retries<b>{{ .Stats.Retries }}</b></span>
+  <span class="chip">dead letters<b>{{ .Stats.DeadLetters }}</b></span>
+  <span class="chip">inbox ✓<b>{{ .Stats.InboxValid }}</b> ✗<b>{{ .Stats.InboxInval }}</b></span>
+  <span class="chip">uptime<b>{{ .Stats.Uptime }}</b></span>
+</div>

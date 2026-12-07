@@ -1,0 +1,43 @@
+<div id="webhook-panel" class="card">
+  <h2>Register a Webhook</h2>
+  <form hx-post="/webhooks" hx-target="#webhook-panel" hx-swap="outerHTML">
+    <label for="url">Webhook URL</label>
+    <div class="row">
+      <input type="text" id="url" name="url" placeholder="https://example.com/hook or pick a preset" required>
+    </div>
+    <div class="presets">
+      {{ range .Presets }}
+      <button type="button" onclick="document.getElementById('url').value='{{ .URL }}'">{{ .Label }}</button>
+      {{ end }}
+    </div>
+    <label for="keywords">Keyword filter (comma-separated, all must match title/comment — blank = any)</label>
+    <input type="text" id="keywords" name="keywords" placeholder="e.g. wikipedia, berlin">
+    <label for="langs">Language filter (comma-separated wiki codes, any match — blank = all)</label>
+    <input type="text" id="langs" name="langs" placeholder="e.g. en, id">
+    <label for="secret">HMAC-SHA256 secret (blank = auto-generated)</label>
+    <input type="text" id="secret" name="secret" placeholder="left blank → random secret">
+    <p class="hint">Every delivery is POSTed as JSON with an <code>X-Signature: sha256=…</code> header
+      computed over the payload. Failed deliveries retry with exponential backoff, then land in the dead-letter queue.</p>
+    <p style="margin-top:12px"><button type="submit" class="primary">Register webhook</button></p>
+  </form>
+
+  {{ if .Webhooks }}
+  <h2 style="margin-top:18px">Registered Webhooks <span class="count">{{ len .Webhooks }}</span></h2>
+  <ul class="wl">
+    {{ range .Webhooks }}
+    <li>
+      <div class="u">
+        <a href="{{ .URL }}" target="_blank" rel="noopener">{{ .URL }}</a>
+        <div class="f">{{ .Filter.Summary }} · since {{ .CreatedAt.Format "15:04:05" }} UTC</div>
+      </div>
+      <form hx-post="/webhooks/delete" hx-target="#webhook-panel" hx-swap="outerHTML">
+        <input type="hidden" name="id" value="{{ .ID }}">
+        <button type="submit" class="danger" title="Remove">✕</button>
+      </form>
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p class="hint">No webhooks registered yet. Pick a sandbox preset above for a zero-setup demo.</p>
+  {{ end }}
+</div>

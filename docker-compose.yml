@@ -1,0 +1,11 @@
+services:
+  event-to-webhook:
+    build: .
+    container_name: event-to-webhook
+    ports:
+      - "127.0.0.1:8821:8821"
+    environment:
+      PORT: ":8821"
+      STREAM_URL: "https://stream.wikimedia.org/v2/stream/recentchange"
+      WORKERS: "4"
+    restart: unless-stopped

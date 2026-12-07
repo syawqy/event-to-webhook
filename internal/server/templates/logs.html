@@ -1,0 +1,22 @@
+<div id="logs-panel" class="card" hx-get="/partials/logs" hx-trigger="every 2s" hx-swap="outerHTML">
+  <h2>Delivery Logs <span class="count">{{ len .Logs }}</span></h2>
+  <table>
+    <thead>
+      <tr><th>Time</th><th>Event</th><th>Webhook</th><th>Status</th><th>Try</th><th>Duration</th></tr>
+    </thead>
+    <tbody>
+      {{ range .Logs }}
+      <tr>
+        <td>{{ .At.Format "15:04:05" }}</td>
+        <td class="title" title="{{ .Title }}{{ with .Wiki }} ({{ . }}){{ end }}">{{ .Title }}</td>
+        <td class="mono">{{ .Webhook }}</td>
+        <td><span class="badge {{ statusClass .Status }}">{{ .Status }}</span></td>
+        <td>#{{ .Attempt }}</td>
+        <td>{{ .Duration }}</td>
+      </tr>
+      {{ else }}
+      <tr><td colspan="6" class="empty">No deliveries yet — register a webhook and watch events arrive.</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>

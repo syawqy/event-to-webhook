@@ -1,0 +1,21 @@
+<div id="dlq-panel" class="card" hx-get="/partials/dlq" hx-trigger="every 4s" hx-swap="outerHTML">
+  <h2>Dead-Letter Queue <span class="count">{{ len .DLQ }}</span></h2>
+  <table>
+    <thead>
+      <tr><th>Time</th><th>Event</th><th>Webhook</th><th>Attempts</th><th>Last error</th></tr>
+    </thead>
+    <tbody>
+      {{ range .DLQ }}
+      <tr>
+        <td>{{ .At.Format "15:04:05" }}</td>
+        <td class="title" title="{{ .EventTitle }}">{{ .EventTitle }}</td>
+        <td class="mono">{{ .WebhookURL }}</td>
+        <td>{{ .Attempts }}</td>
+        <td class="mono">{{ .LastError }}</td>
+      </tr>
+      {{ else }}
+      <tr><td colspan="5" class="empty">Empty — every delivery eventually succeeded. 🎉</td></tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
