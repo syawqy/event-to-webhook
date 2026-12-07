@@ -118,3 +118,19 @@ internal/engine/        SSE source, dispatcher, stores (logs/DLQ/inbox/stats)
 internal/server/        HTTP surface, embedded templates + htmx
 scripts/load.sh         hey/k6 load harness
 ```
+## E2E against the live deployment
+
+`make e2e` replays the real user flow against the deployed web app at
+<https://events.syawqy.my.id> (override with `E2E_BASE_URL`): register the
+sandbox receiver through the form endpoint, inject an event through the public
+API, then watch the delivery land in the sandbox inbox with a verified HMAC —
+and the live log panel show `200 OK`. Skipped when the variable is unset, so
+`make test` stays fully offline.
+
+```text
+$ make e2e
+--- PASS: TestE2EDashboardServesUI (0.03s)
+--- PASS: TestE2EWebhookDeliveryFlow (3.30s)
+PASS
+ok  	github.com/syawqy/event-to-webhook/e2e	3.333s
+```

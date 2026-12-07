@@ -3,7 +3,7 @@ STREAM_URL    ?= https://stream.wikimedia.org/v2/stream/recentchange
 WORKERS       ?= 4
 BIN           := bin/event-to-webhook
 
-.PHONY: up down test check run build load clean
+.PHONY: up down test check run build load clean e2e
 
 ## up: build and run via docker compose (binds 127.0.0.1:$(PORT))
 up:
@@ -37,3 +37,6 @@ load:
 ## clean: remove build artifacts
 clean:
 	rm -rf $(BIN)
+## e2e: end-to-end flow against the deployed web app (public URL)
+e2e:
+	E2E_BASE_URL=$${E2E_BASE_URL:-https://events.syawqy.my.id} go test ./e2e/ -v -timeout 180s
